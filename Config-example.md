@@ -1,0 +1,58 @@
+```yaml
+# 定义所有的Logger
+log:
+  # 默认logger
+  # 当使用rock.Logger(name)且没有对应的logger时，将返回默认logger，此处对它进行设置
+  default:
+  # logger名
+  # 在Application.Init中自动创建，并由rock.Logger("LoggerA")获得
+  User:
+    # 定义该logger的各种输出方式，此处以log.handlers中的设置为基础，建立相应的log handler
+    # 各handler的level缺省为debug
+    console:
+      level: debug # debug（默认） | info | warn | error | fatal
+      stream: stdout # stdout（默认） | stderr
+      format: text # text（默认） | json
+      # optional，要包含在log中的部分
+      # 文本模式下，非空串即为输出该部分内容
+      # json模式下，意为该部分内容在对象中的key
+      keys: {message: M,time: T,level: L,name: N,caller: C}
+      time_format: iso8601 # iso8601 | seconds | millis | nanos
+    # 输出至文件
+    file:
+      format: text # text（默认） | json
+      location: # 相对或绝对路径
+      rotation: {...} # 格式与目前版本相同
+      encoding: utf-8 # 默认utf-8
+      keys: ... # 与console相同
+      time_format: ... # 与console相同
+      level: error
+    # 输出至fluent
+    # 此部分设置不可带有host, port, async等用于初始化fluent的设置
+    fluent:
+      host: bytepower-nlb-stage-23904230409fdsaf.elb.us-east-1.amazonaws.com
+      port: 24224
+      async: true # 是否异步初始化和记录数据
+      tag: # 发送的消息的标记，必填
+      level: info
+  Access:
+    file:
+      location: output/access
+      rotation: ...
+    fluent:
+      host: bytepower-nlb-stage-23904230409fdsaf.elb.us-east-1.amazonaws.com
+      port: 24224
+      async: true # 是否异步初始化和记录数据
+      tag: access
+  Boost:
+    console:
+  # 其它自定义的Logger
+  ...
+# statsd的设置
+metric:
+  host: "127.0.0.1:8125"
+  max_packet_size: 10
+  prefix: myapp # 记录到statsd的前缀
+sentry:
+  dsn: "127.0.0.1"
+```
