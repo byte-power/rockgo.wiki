@@ -34,8 +34,12 @@ type Application interface {
 	InitWithRockConfig(path string) error
 	// 取得iris实例，以注册控制器、中间件等
 	Iris() *iris.Application
+
 	// 建立服务，以此注册各种请求的handler
 	NewService(name, path string) *Service
+	// 建立服务组以代理iris的Party功能
+	NewServiceGroup(name, path string) *ServiceGroup
+
 	// 启动服务，host可包含端口号，如省略域名或ip将与0.0.0.0等效
 	// 将会检查没有通过
 	Run(host string, conf ...iris.Configurator)
@@ -47,6 +51,7 @@ type application struct {
 	iris        *iris.Application
 	rockConfig  map[string]interface{}
 }
+
 type Service struct {
 	app  *application
 	name string
@@ -57,16 +62,30 @@ func (s *Service) Put(fn func(iris.Context)) *Service
 func (s *Service) Option(fn func(iris.Context)) *Service
 func (s *Service) Delete(fn func(iris.Context)) *Service
 
+type ServiceGroup struct {
+	app   *application
+	party iris.Party
+
+	name string
+	path string
+
+	services      map[string]*Service
+	handlerStatus map[string]bool
+}
+func (g *ServiceGroup) Use(mw ...iris.Handler) *ServiceGroup
+func (g *ServiceGroup) NewService(name, path string) *Service
+func (g *ServiceGroup) NewServiceGroup(name, path string) *ServiceGroup
+
 var config  map[string]interface{}
 var loggers map[string]*log.Logger
 // 用默认的logger防止调用Logger(name)时对应logger不存在而得到空指针
-var defaultLogger *log.Logger
+var defaultLogger log.Logger
 
 // 取得在Application.Init初始化过的该名称对应的Logger
 func Logger(name string) *Logger
 
 // 注册PanicHandler，由预定义中间件捕捉错误后调用
-func SetPanicHandler(fn func(err interface{}, stackInfo []byte))
+func SetPanicHandler(fn func(ctx iris.Context, err error))
 ```
 
 ## Config
@@ -86,7 +105,7 @@ func Config() map[string]interface{}
 
 // 载入配置文件，支持json与yaml
 // 如文件为空内容或不存在，将返回错误
-func LoadConfigFromPath(path string) (interface{}, error)
+func LoadConfigFromPath(path string, into interface{}) error
 ```
 
 ## Log
