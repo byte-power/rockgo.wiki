@@ -48,11 +48,17 @@ log:
     console:
   # 其它自定义的Logger
   ...
-# statsd的设置
+# stats的设置，源于statsd.Option
 metric:
-  host: "127.0.0.1:8125"
-  max_packet_size: 10
+  host: "127.0.0.1:8125" # stats服务的地址
+  # 以下配置皆为可选
+  max_packet_size: 10 
   prefix: myapp # 记录到statsd的前缀
+  flush_period_seconds: 10 # 自动flush的间隔秒数，若设为0则仅当缓存满时才flush
+  network: tcp # 网络协议类型 udp | tcp | 其它
+  mute: false
+  sample_rate: 1.0 # SampleRate sets the sample rate of the Client. It allows sending the metrics less often which can be useful for performance intensive code paths.
+  tags: {a: b} # Tags appends the given tags to the tags sent with every metrics. If a tag already exists, it is replaced.
 sentry:
   dsn: "127.0.0.1"
 ```
