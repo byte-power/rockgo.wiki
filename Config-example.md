@@ -69,6 +69,8 @@ metric:
 
 sentry:
   dsn: "http://user@127.0.0.1/1"
+  # 以下配置皆为可选
+  
   # sentry捕获到panic后，是否再标记为panic，以使rock的PanicHandler可以捕获，如关闭则rock.SetPanicHandler无效
   repanic: true
   # In debug mode, the debug information is printed to stdout to help you understand what sentry is doing.
