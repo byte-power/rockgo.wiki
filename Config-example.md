@@ -50,15 +50,37 @@ log:
   ...
 # stats的设置，源于statsd.Option
 metric:
-  host: "127.0.0.1:8125" # stats服务的地址
+  # stats服务的地址
+  host: "127.0.0.1:8125"
   # 以下配置皆为可选
+  
   max_packet_size: 10 
-  prefix: myapp # 记录到statsd的前缀
-  flush_period_seconds: 10 # 自动flush的间隔秒数，若设为0则仅当缓存满时才flush
-  network: tcp # 网络协议类型 udp | tcp | 其它
+  # 记录到statsd的前缀
+  prefix: myapp
+  # 自动flush的间隔秒数，若设为0则仅当缓存满时才flush
+  flush_period_seconds: 10
+  # 网络协议类型 udp | tcp | 其它
+  network: tcp
   mute: false
-  sample_rate: 1.0 # SampleRate sets the sample rate of the Client. It allows sending the metrics less often which can be useful for performance intensive code paths.
-  tags: {a: b} # Tags appends the given tags to the tags sent with every metrics. If a tag already exists, it is replaced.
+  # SampleRate sets the sample rate of the Client. It allows sending the metrics less often which can be useful for performance intensive code paths.
+  sample_rate: 1
+  # Tags appends the given tags to the tags sent with every metrics. If a tag already exists, it is replaced.
+  tags: {a: b}
+
 sentry:
-  dsn: "127.0.0.1"
+  dsn: "http://user@127.0.0.1/1"
+  # sentry捕获到panic后，是否再标记为panic，以使rock的PanicHandler可以捕获，如关闭则rock.SetPanicHandler无效
+  repanic: true
+  # In debug mode, the debug information is printed to stdout to help you understand what sentry is doing.
+  debug: false
+  # 采样率，0.0~1.0，默认为1
+  sample_rate: 1
+  # 以正则表达式列表表示的可忽略的错误
+  ignore_errors: []
+  server_name: mydomain.com
+  release: "Release name to report"
+  dist: "The dist to be sent with events"
+  environment: "The environment to be sent with events"
+  max_breadcrumbs: 9 # Maximum number of breadcrumbs
+  timeout_seconds: 10 # 请求超时的秒数
 ```
