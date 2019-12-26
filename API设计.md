@@ -29,7 +29,9 @@ package rock
 type Handler func(ctx iris.Context)
 
 type Application interface {
-  // 载入config_rock，以初始化各个内部模块
+  // 应用名称，来自rock config中的app_name
+  Name()
+  // 载入rock config，以初始化各个内部模块
   // 自动添加用于异常恢复的recover和sentry中间件、记录基础metric信息的中间件
   InitWithRockConfig(path string) error
   // 取得iris实例，以注册控制器、中间件等
@@ -48,6 +50,7 @@ type Application interface {
 func NewApplication() Application
 // implementation of Application
 type application struct {
+  name        string
   iris        *iris.Application
   rockConfig  map[string]interface{}
 }
@@ -204,6 +207,7 @@ type FileOutput struct {
 type FileRotation struct {...}
 func MakeFileOutput(fmt LocalFormat, level Level, location string, rotation FileRotation) FileOutput
 
+// 以app_name作为fluent的tag
 type FluentOutput struct {
   output *fluent.Fluent
 }
@@ -230,6 +234,7 @@ logger.Debug("print something")
 ```
 
 ## Metric (stats)
+以app_name作为prefix
 ```go
 package rock
 
