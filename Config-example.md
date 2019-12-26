@@ -1,4 +1,7 @@
 ```yaml
+# 应用名称，用于statsd的prefix、fluent的tag等处
+app_name: MyAwesomeApp
+
 # 定义所有的Logger
 log:
   # 默认logger
@@ -33,7 +36,7 @@ log:
       host: bytepower-nlb-stage-23904230409fdsaf.elb.us-east-1.amazonaws.com
       port: 24224
       async: true # 是否异步初始化和记录数据
-      tag: # 发送的消息的标记，必填
+      tag: # 发送的消息的标记，并以app_name作为前缀
       level: info
   Access:
     file:
@@ -55,8 +58,6 @@ metric:
   # 以下配置皆为可选
   
   max_packet_size: 10 
-  # 记录到statsd的前缀
-  prefix: myapp
   # 自动flush的间隔秒数，若设为0则仅当缓存满时才flush
   flush_period_seconds: 10
   # 网络协议类型 udp | tcp | 其它
