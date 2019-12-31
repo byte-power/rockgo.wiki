@@ -1,5 +1,7 @@
 # RockGo API
 
+**目录结构与接口以实际代码为准**
+
 ## package与目录结构
 ```
 |-- api 接口文档
@@ -9,7 +11,7 @@
 |-- docs 文档
 |-- test 测试代码
 |-- log Console与本地文件Log，package log
-|-- metric Statsd，package metric
+|-- middlewares 各种中间件
 |-- rock package rock
 | |-- Application.go
 | |-- Config.go
